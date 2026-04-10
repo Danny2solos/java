@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.studentrecordmanager.controller.MainController"
+            styleClass="app-root">
+
+    <top>
+        <VBox spacing="18" styleClass="top-area">
+            <padding>
+                <Insets top="22" right="24" bottom="20" left="24"/>
+            </padding>
+
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <VBox spacing="4">
+                    <Label text="Student Record Manager" styleClass="page-title"/>
+                    <Label text="Manage student details, subject scores, and performance in one clean desktop system."
+                           styleClass="page-subtitle"/>
+                </VBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="Refresh" styleClass="secondary-button" onAction="#refreshData"/>
+            </HBox>
+
+            <HBox spacing="16">
+                <VBox spacing="8" styleClass="stat-card stat-card-blue">
+                    <Label text="Total Students" styleClass="stat-title"/>
+                    <Label fx:id="totalStudentsLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox spacing="8" styleClass="stat-card stat-card-green">
+                    <Label text="Pass Students" styleClass="stat-title"/>
+                    <Label fx:id="passStudentsLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox spacing="8" styleClass="stat-card stat-card-red">
+                    <Label text="Fail Students" styleClass="stat-title"/>
+                    <Label fx:id="failStudentsLabel" text="0" styleClass="stat-value"/>
+                </VBox>
+                <VBox spacing="8" styleClass="stat-card stat-card-purple">
+                    <Label text="Overview" styleClass="stat-title"/>
+                    <Label fx:id="averageOverviewLabel" text="School Average: 0.00" styleClass="stat-value-small"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <SplitPane dividerPositions="0.63" BorderPane.alignment="CENTER">
+            <items>
+                <VBox spacing="16" styleClass="panel">
+                    <padding>
+                        <Insets top="22" right="20" bottom="22" left="20"/>
+                    </padding>
+
+                    <VBox spacing="10">
+                        <Label text="Student Directory" styleClass="section-title"/>
+                        <Label text="Search, filter, and manage all student profiles from here."
+                               styleClass="section-subtitle"/>
+                    </VBox>
+
+                    <HBox spacing="12">
+                        <TextField fx:id="searchField" promptText="Search by name or class" HBox.hgrow="ALWAYS"/>
+                        <ComboBox fx:id="classFilterCombo" prefWidth="170"/>
+                        <ComboBox fx:id="statusFilterCombo" prefWidth="150"/>
+                    </HBox>
+
+                    <HBox spacing="10">
+                        <Button text="Add Student" styleClass="primary-button" onAction="#openAddStudentDialog"/>
+                        <Button fx:id="editStudentButton" text="Edit Student" styleClass="secondary-button" onAction="#openEditStudentDialog"/>
+                        <Button fx:id="deleteStudentButton" text="Delete Student" styleClass="danger-button" onAction="#deleteSelectedStudent"/>
+                    </HBox>
+
+                    <TableView fx:id="studentTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="studentIdColumn" text="ID" maxWidth="1.0E9" prefWidth="70"/>
+                            <TableColumn fx:id="fullNameColumn" text="Full Name" maxWidth="1.0E9" prefWidth="220"/>
+                            <TableColumn fx:id="classColumn" text="Class" maxWidth="1.0E9" prefWidth="120"/>
+                            <TableColumn fx:id="genderColumn" text="Gender" maxWidth="1.0E9" prefWidth="110"/>
+                            <TableColumn fx:id="contactColumn" text="Contact" maxWidth="1.0E9" prefWidth="170"/>
+                            <TableColumn fx:id="averageColumn" text="Average" maxWidth="1.0E9" prefWidth="110"/>
+                            <TableColumn fx:id="statusColumn" text="Status" maxWidth="1.0E9" prefWidth="120"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+
+                <VBox spacing="18" styleClass="panel panel-alt">
+                    <padding>
+                        <Insets top="22" right="20" bottom="22" left="20"/>
+                    </padding>
+
+                    <VBox spacing="8">
+                        <Label text="Student Details" styleClass="section-title"/>
+                        <Label text="Select any student to view personal information and academic records."
+                               styleClass="section-subtitle"/>
+                    </VBox>
+
+                    <VBox spacing="10" styleClass="details-card">
+                        <HBox spacing="8">
+                            <Label text="Name:" styleClass="detail-label"/>
+                            <Label fx:id="selectedNameLabel" text="—" styleClass="detail-value"/>
+                        </HBox>
+                        <HBox spacing="8">
+                            <Label text="Gender:" styleClass="detail-label"/>
+                            <Label fx:id="selectedGenderLabel" text="—" styleClass="detail-value"/>
+                        </HBox>
+                        <HBox spacing="8">
+                            <Label text="Date of Birth:" styleClass="detail-label"/>
+                            <Label fx:id="selectedDobLabel" text="—" styleClass="detail-value"/>
+                        </HBox>
+                        <HBox spacing="8">
+                            <Label text="Class:" styleClass="detail-label"/>
+                            <Label fx:id="selectedClassLabel" text="—" styleClass="detail-value"/>
+                        </HBox>
+                        <HBox spacing="8">
+                            <Label text="Contact:" styleClass="detail-label"/>
+                            <Label fx:id="selectedContactLabel" text="—" styleClass="detail-value"/>
+                        </HBox>
+                        <VBox spacing="4">
+                            <Label text="Address:" styleClass="detail-label"/>
+                            <Label fx:id="selectedAddressLabel" text="—" wrapText="true" styleClass="detail-value"/>
+                        </VBox>
+                        <Separator/>
+                        <HBox spacing="8">
+                            <Label text="Average Score:" styleClass="detail-label"/>
+                            <Label fx:id="selectedAverageLabel" text="—" styleClass="detail-value emphasis"/>
+                        </HBox>
+                        <HBox spacing="8">
+                            <Label text="Performance:" styleClass="detail-label"/>
+                            <Label fx:id="selectedStatusLabel" text="—" styleClass="detail-value emphasis"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox spacing="12" VBox.vgrow="ALWAYS">
+                        <HBox alignment="CENTER_LEFT" spacing="12">
+                            <VBox spacing="4">
+                                <Label text="Academic Records" styleClass="section-title-small"/>
+                                <Label text="Add, edit, or remove subject scores for the selected student."
+                                       styleClass="section-subtitle"/>
+                            </VBox>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="addRecordButton" text="Add Subject" styleClass="primary-button" onAction="#openAddAcademicDialog"/>
+                            <Button fx:id="editRecordButton" text="Edit" styleClass="secondary-button" onAction="#openEditAcademicDialog"/>
+                            <Button fx:id="deleteRecordButton" text="Delete" styleClass="danger-button" onAction="#deleteSelectedAcademicRecord"/>
+                        </HBox>
+
+                        <TableView fx:id="academicTable" VBox.vgrow="ALWAYS">
+                            <columns>
+                                <TableColumn fx:id="subjectColumn" text="Subject" maxWidth="1.0E9" prefWidth="230"/>
+                                <TableColumn fx:id="scoreColumn" text="Score" maxWidth="1.0E9" prefWidth="120"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </VBox>
+            </items>
+        </SplitPane>
+    </center>
+</BorderPane>

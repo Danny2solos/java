@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.studentrecordmanager.controller.AcademicRecordFormController"
+      spacing="18" styleClass="dialog-root">
+
+    <padding>
+        <Insets top="22" right="22" bottom="22" left="22"/>
+    </padding>
+
+    <VBox spacing="6">
+        <Label text="Academic Record" styleClass="section-title"/>
+        <Label text="Add or update a subject score for the selected student." styleClass="section-subtitle"/>
+    </VBox>
+
+    <VBox spacing="6" styleClass="details-card">
+        <Label text="Student" styleClass="detail-label"/>
+        <Label fx:id="studentNameLabel" text="—" styleClass="detail-value emphasis"/>
+    </VBox>
+
+    <GridPane hgap="14" vgap="14">
+        <Label text="Subject" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="form-label"/>
+        <TextField fx:id="subjectField" promptText="Enter subject name" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Score" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="form-label"/>
+        <TextField fx:id="scoreField" promptText="0 - 100" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="10">
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Cancel" styleClass="secondary-button" onAction="#closeWindow"/>
+        <Button text="Save Record" styleClass="primary-button" onAction="#saveAcademicRecord"/>
+    </HBox>
+</VBox>
